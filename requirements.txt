@@ -1,0 +1,6 @@
+kuzu>=0.11.0
+pydantic>=2.10
+mcp>=2.0.0
+fastapi>=0.110
+uvicorn>=0.29
+pytest>=8

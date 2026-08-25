@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "onto-agent": {
+      "command": "python",
+      "args": ["-m", "onto_agent.mcp"]
+    }
+  }
+}
