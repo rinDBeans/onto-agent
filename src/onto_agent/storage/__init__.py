@@ -1,31 +1,6 @@
-"""OntoAgent storage adapters and exception hierarchy."""
-from __future__ import annotations
+"""Storage module for Chroma vector database and BM25 index."""
 
-from onto_agent.storage.base import (
-    BaseGraphStorage,
-    DatabaseConnectionError,
-    InvalidEntityError,
-    InvalidRelationError,
-    NodeNotFoundError,
-    RelationAlreadyExistsError,
-    RelationConstraintError,
-    RelationNotFoundError,
-    SchemaInitializationError,
-    StorageError,
-)
-from onto_agent.storage.kuzu_store import KuzuGraphStorage, resolve_db_path
+from onto_agent.storage.chroma_store import ChromaStore
+from onto_agent.storage.bm25_index import BM25Index
 
-__all__ = [
-    "BaseGraphStorage",
-    "DatabaseConnectionError",
-    "InvalidEntityError",
-    "InvalidRelationError",
-    "KuzuGraphStorage",
-    "NodeNotFoundError",
-    "RelationAlreadyExistsError",
-    "RelationConstraintError",
-    "RelationNotFoundError",
-    "SchemaInitializationError",
-    "StorageError",
-    "resolve_db_path",
-]
+__all__ = ["ChromaStore", "BM25Index"]

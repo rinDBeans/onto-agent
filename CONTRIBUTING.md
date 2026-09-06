@@ -1,74 +1,47 @@
 # Contributing to OntoAgent
 
-感谢你参与 OntoAgent 的建设。本项目面向 AI 编程智能体、代码知识图谱与架构治理，欢迎提交 Bug 修复、新能力、Benchmark 用例与文档改进。
+感谢你参与 OntoAgent 的建设。本项目是一套面向工程落地与学习实践的现代 RAG（检索增强生成）全链路系统，欢迎提交 Bug 修复、分块与检索算法优化、智能体流转节点改进与教学实验案例。
 
-## 开发环境
+## 开发环境搭建
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -e .[test]
-cd dashboard && npm ci
+# Windows:
+.venv\Scripts\activate
+# Linux/macOS:
+source .venv/bin/activate
+
+# 安装核心依赖与开发测试依赖
+pip install -r requirements.txt
+pip install -e .
 ```
 
-## 代码规范
+## 代码与工程规范
 
-### Python
+- **Python 3.10+**：代码遵循 PEP 8 风格与静态类型标注。
+- **跨平台路径兼容**：严禁硬编码绝对路径或使用字符串拼接路径，必须使用 `pathlib.Path` 确保在 Windows、macOS 与 Linux 环境下一致。
+- **编码处理**：在涉及终端交互或控制台打印中文/表情字符时，统一进行 UTF-8 编码容错处理。
+- **模块解耦**：摄入（Ingestion）、存储（Storage）、检索（Retrieval）、智能体图（Graph）与终端界面（CLI）保持严格的层次解耦，便于独立测试与替换底层组件。
 
-- 遵循 PEP 8。
-- 推荐使用 `black` 与 `flake8`：
-  ```bash
-  pip install black flake8
-  black --check src tests benchmark
-  flake8 src tests benchmark
-  ```
-- 类型标注：Python 3.10+，使用 `from __future__ import annotations`。
-- 路径处理：禁止硬编码绝对路径，统一使用 `pathlib.Path`，Windows/Unix 路径均需兼容。
+## 本地测试与验证
 
-### TypeScript / React
-
-- 使用 ESLint + Prettier 风格（以现有 `dashboard/` 配置为准）。
-- 组件与 API Client 类型需完整，禁止 `any` 泛滥。
-- 前端构建必须通过：
-  ```bash
-  cd dashboard
-  npm run build
-  ```
-
-## 测试
+在提交代码前，请确保全量测试与教程脚本运行正常：
 
 ```bash
-python -m pytest tests/ -q
-python benchmark/run_benchmark.py
+# 运行单元测试套件
+python -m pytest tests/test_rag.py -v
+
+# 验证实战教程脚本
+python tutorials/01_naive_rag.py
+python tutorials/03_hybrid_retrieval_rrf.py
+python tutorials/04_self_rag_langgraph.py
 ```
 
-- 新增功能必须附带测试。
-- 修改扫描、图谱或 API 行为时，必须保证 `tests/` 全部通过。
-- Benchmark 指标不得发生回退。
+## 提交规范 (Conventional Commits)
 
-## 提交规范
-
-- 使用 Conventional Commits：
-  - `feat: ...`
-  - `fix: ...`
-  - `docs: ...`
-  - `test: ...`
-  - `benchmark: ...`
-- 分支命名建议：`feat/xxx`、`fix/xxx`、`docs/xxx`。
-- 提交前运行完整测试与前端构建。
-
-## Pull Request 流程
-
-1. Fork 本仓库并创建功能分支。
-2. 本地完成开发与测试。
-3. 提交 PR 到 `main`。
-4. CI 必须通过：
-   - Ubuntu + Windows
-   - Python 3.10 / 3.11 / 3.12
-   - `pytest tests/`
-   - `npm run build`
-   - `python benchmark/run_benchmark.py`
-
-## 开源协议
-
-本项目使用 Apache-2.0 许可证。提交代码即表示同意以 Apache-2.0 条款贡献。
+提交信息建议遵循业界标准：
+- `feat: ...`：新增功能或算法（如新的检索器、切分策略）
+- `fix: ...`：修复已知缺陷
+- `docs: ...`：完善文档或教程说明
+- `test: ...`：补充或修改测试用例
+- `refactor: ...`：重构内部逻辑

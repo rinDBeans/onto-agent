@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "onto-agent"
-version = "0.1.0"
-description = "OntoAgent - SE-Ontology Cognitive Engine"
+version = "0.2.0"
+description = "OntoAgent - Modern Engineering & Learning RAG Pipeline (LangChain, LangGraph, ChromaDB, Hybrid Retrieval)"
 readme = "README.md"
 license = {text = "Apache-2.0"}
 requires-python = ">=3.10"
-keywords = ["ai-agent", "code-graph", "ast", "knowledge-graph", "architecture-guard", "mcp", "dsh"]
+keywords = ["rag", "langchain", "langgraph", "chromadb", "hybrid-search", "bm25", "self-rag", "agentic-rag"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -18,14 +18,20 @@ classifiers = [
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
-    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 dependencies = [
-    "kuzu>=0.11.0",
-    "mcp>=2.0.0",
+    "langchain>=0.3.0",
+    "langchain-core>=0.3.0",
+    "langchain-openai>=0.2.0",
+    "langgraph>=0.2.0",
+    "chromadb>=0.5.0",
+    "rank_bm25>=0.2.2",
     "pydantic>=2.10",
-    "fastapi>=0.110",
-    "uvicorn>=0.29",
+    "pydantic-settings>=2.0",
+    "python-dotenv>=1.0",
+    "rich>=13.0",
 ]
 
 [project.optional-dependencies]
@@ -36,9 +42,6 @@ onto-agent = "onto_agent.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
-
-[tool.setuptools.package-data]
-onto_agent = ["static/dist/index.html", "static/dist/assets/*"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

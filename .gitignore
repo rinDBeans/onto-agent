@@ -10,6 +10,7 @@ dist/
 
 # Runtime / data
 .onto_data/
+.env
 
 # Node / frontend
 node_modules/
