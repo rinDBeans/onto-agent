@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "onto-agent"
-version = "0.2.0"
+version = "2.0.0"
 description = "OntoAgent - Modern Engineering & Learning RAG Pipeline (LangChain, LangGraph, ChromaDB, Hybrid Retrieval)"
 readme = "README.md"
 license = {text = "Apache-2.0"}
