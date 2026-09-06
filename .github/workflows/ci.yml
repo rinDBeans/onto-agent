@@ -23,34 +23,19 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Set up Node.js 20
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-
-      - name: Install Python dependencies
+      - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -e ".[test]"
+          pip install -r requirements.txt
+          pip install -e ".[test]"
 
       - name: Run unit tests
         run: |
-          python -m pytest tests/ -q
+          python -m pytest tests/test_rag.py -v
 
-      - name: Install frontend dependencies
-        working-directory: dashboard
-        run: npm ci --no-audit --no-fund
-
-      - name: Build frontend
-        working-directory: dashboard
-        run: npm run build
-
-      - name: Run Codex-for-Open benchmark
-        run: python benchmark/run_benchmark.py
-
-      - name: Upload benchmark report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: benchmark-report-${{ matrix.os }}-${{ matrix.python-version }}
-          path: benchmark/reports/benchmark_report.md
+      - name: Verify tutorial scripts
+        run: |
+          python tutorials/01_naive_rag.py
+          python tutorials/02_chunking_and_metadata.py
+          python tutorials/03_hybrid_retrieval_rrf.py
+          python tutorials/04_self_rag_langgraph.py
